@@ -41,3 +41,47 @@ threatNode/
 │   └── icons/                 
 └── README.md
 ```
+Installation Steps
+1. Load the Extension in Chrome/Edge
+
+Since this isn't published on the Chrome Web Store, you'll need to load it locally:
+
+    Clone/Download the repository:
+    bash
+
+    git clone https://github.com/narkytypey/threat.ext.git
+    cd threat.ext
+
+    Open Chrome/Edge and go to the Extensions page:
+        Chrome: chrome://extensions
+        Edge: edge://extensions
+
+    Enable "Developer mode" (toggle in the top-right corner)
+
+    Click "Load unpacked" and select the extension/ folder from the cloned repo
+
+    The extension should now appear in your extensions list with the ThreatNode icon
+
+2. Set Up the Backend (Python)
+
+The extension communicates with a backend API (FastAPI-based). To enable full functionality:
+
+    Install Python dependencies:
+    bash
+
+    cd backend
+    pip install -r requirements.txt  # or check for setup instructions
+
+    Start the backend server:
+    bash
+
+    python main.py
+
+    The backend typically runs on http://127.0.0.1:8000/ (as defined in the manifest)
+
+
+Key Features to Try
+
+    IOC Detection: Scans pages for indicators like IP addresses, MD5/SHA hashes, suspicious URLs
+    Phishing Protection: Blocks phishing forms
+    Download Quarantine: Intercepts and flags suspicious downloads
