@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ThreatNode</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 320px;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #0f1117;
+      color: #e0e0e0;
+      padding: 16px;
+    }
+    h1 {
+      font-size: 16px;
+      color: #00e676;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .status {
+      font-size: 13px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+    .status.online  { background: rgba(0,230,118,0.12); color: #00e676; }
+    .status.offline { background: rgba(211,47,47,0.15); color: #ef5350; }
+    #version { font-size: 11px; color: #666; text-align: center; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <h1>🛡️ ThreatNode</h1>
+  <div id="backend-status" class="status offline">Checking backend…</div>
+  <div id="version">v0.1.0</div>
+  <script src="popup.js"></script>
+</body>
+</html>
