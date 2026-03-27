@@ -26,18 +26,18 @@ API docs available at: `http://127.0.0.1:8000/docs`
 ```
 threatNode/
 ├── backend/
-│   ├── main.py              # FastAPI SOAR engine
+│   ├── main.py             
 │   └── requirements.txt
 ├── extension/
-│   ├── manifest.json         # Chrome MV3 manifest
-│   ├── background.js         # Service Worker (message router)
+│   ├── manifest.json         
+│   ├── background.js         
 │   ├── content_scripts/
-│   │   ├── ioc_scanner.js    # DOM IOC scanner + tooltip injection
-│   │   ├── phishing_shield.js # Form interception
-│   │   └── tooltip.css        # IOC verdict styles
+│   │   ├── ioc_scanner.js    
+│   │   ├── phishing_shield.js 
+│   │   └── tooltip.css        
 │   ├── popup/
-│   │   ├── popup.html         # Extension popup UI
+│   │   ├── popup.html         
 │   │   └── popup.js
-│   └── icons/                 # Extension icons (add 16/48/128 px PNGs)
+│   └── icons/                 
 └── README.md
 ```
