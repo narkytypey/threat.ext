@@ -1,87 +1,66 @@
-# ThreatNode — Browser Extension-Based Mini SOAR / CTI Sensor
+# ThreatNode — a browser-based CTI sensor
 
-A real-time threat intelligence sensor that lives in your browser. Scans pages for IOCs, blocks phishing forms, and quarantines suspicious downloads — all powered by a local FastAPI engine.
+ThreatNode is a Chrome/Edge extension (Manifest V3) with a small local FastAPI
+backend. It looks for indicators of compromise on the pages you visit, warns
+before a form is submitted to a known phishing URL, and flags risky downloads.
+Everything runs on your own machine; the extension only talks to the backend
+on `127.0.0.1:8000`.
 
-## Quick Start
+> **Status: prototype.** The threat-intel lookups use a small built-in mock
+> list, and download checks look at the file extension only. The backend is
+> structured so a real feed, hash database or YARA scan can replace them.
+
+## What it does
+
+| Part | Where | What it does |
+| --- | --- | --- |
+| IOC scanner | `extension/content_scripts/ioc_scanner.js` | Finds public IPv4 addresses and MD5 hashes in page text, checks them in one batch request and marks them with a verdict tooltip |
+| Phishing shield | `extension/content_scripts/phishing_shield.js` | Holds a form's submit until its target URL is checked; if the check fails, the form is let through |
+| Download check | `extension/background.js` | Sends each finished download's name and source to the backend for a verdict |
+| Popup | `extension/popup/` | Shows whether the backend is online |
+| Backend | `backend/main.py` | FastAPI service: `/api/v1/ioc/check`, `/ioc/check/batch`, `/phishing/check`, `/download/quarantine`, `/health`; per-client rate limiting |
+
+## Run it
 
 ### 1. Backend
 
 ```bash
 cd backend
 pip install -r requirements.txt
-uvicorn main:app --reload --host 127.0.0.1 --port 8000
+uvicorn main:app --host 127.0.0.1 --port 8000
 ```
 
-API docs available at: `http://127.0.0.1:8000/docs`
+API docs: `http://127.0.0.1:8000/docs`
 
-### 2. Chrome Extension
+### 2. Extension
 
-1. Open `chrome://extensions/`
-2. Enable **Developer mode**
-3. Click **Load unpacked** → select the `extension/` folder
-4. Pin ThreatNode from the extensions toolbar
+1. Open `chrome://extensions` (or `edge://extensions`).
+2. Turn on **Developer mode**.
+3. Click **Load unpacked** and select the `extension/` folder.
+4. Pin ThreatNode from the toolbar.
 
-## Project Structure
+## Project layout
 
 ```
-threatNode/
+threat.ext/
 ├── backend/
-│   ├── main.py             
+│   ├── main.py
 │   └── requirements.txt
-├── extension/
-│   ├── manifest.json         
-│   ├── background.js         
-│   ├── content_scripts/
-│   │   ├── ioc_scanner.js    
-│   │   ├── phishing_shield.js 
-│   │   └── tooltip.css        
-│   ├── popup/
-│   │   ├── popup.html         
-│   │   └── popup.js
-│   └── icons/                 
-└── README.md
+└── extension/
+    ├── manifest.json
+    ├── background.js
+    ├── content_scripts/
+    │   ├── ioc_scanner.js
+    │   ├── phishing_shield.js
+    │   └── tooltip.css
+    ├── popup/
+    │   ├── popup.html
+    │   └── popup.js
+    └── icons/
 ```
-Installation Steps
-1. Load the Extension in Chrome/Edge
 
-Since this isn't published on the Chrome Web Store, you'll need to load it locally:
+## Next steps
 
-    Clone/Download the repository:
-    bash
-
-    git clone https://github.com/narkytypey/threat.ext.git
-    cd threat.ext
-
-    Open Chrome/Edge and go to the Extensions page:
-        Chrome: chrome://extensions
-        Edge: edge://extensions
-
-    Enable "Developer mode" (toggle in the top-right corner)
-
-    Click "Load unpacked" and select the extension/ folder from the cloned repo
-
-    The extension should now appear in your extensions list with the ThreatNode icon
-
-2. Set Up the Backend (Python)
-
-The extension communicates with a backend API (FastAPI-based). To enable full functionality:
-
-    Install Python dependencies:
-    bash
-
-    cd backend
-    pip install -r requirements.txt  # or check for setup instructions
-
-    Start the backend server:
-    bash
-
-    python main.py
-
-    The backend typically runs on http://127.0.0.1:8000/ (as defined in the manifest)
-
-
-Key Features to Try
-
-    IOC Detection: Scans pages for indicators like IP addresses, MD5/SHA hashes, suspicious URLs
-    Phishing Protection: Blocks phishing forms
-    Download Quarantine: Intercepts and flags suspicious downloads
+- Replace the mock lists with a real feed (e.g. a local MISP export or abuse.ch lists)
+- Hash downloaded files and check them against a local database or YARA rules
+- Store results so the popup can show a history
