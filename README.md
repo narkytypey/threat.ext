@@ -1,4 +1,4 @@
-# ThreatNode — a browser-based CTI sensor
+![ThreatNode: Browser extension for local threat signals](docs/readme-banner.svg)
 
 ThreatNode is a Chrome/Edge extension (Manifest V3) with a small local FastAPI
 backend. It looks for indicators of compromise on the pages you visit, warns
@@ -9,6 +9,8 @@ on `127.0.0.1:8000`.
 > **Status: prototype.** The threat-intel lookups use a small built-in mock
 > list, and download checks look at the file extension only. The backend is
 > structured so a real feed, hash database or YARA scan can replace them.
+
+[Features](#what-it-does) · [Run locally](#run-it) · [Project layout](#project-layout)
 
 ## What it does
 
