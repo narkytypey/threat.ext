@@ -2,7 +2,7 @@
     "manifest_version": 3,
     "name": "ThreatNode — CTI Sensor",
     "version": "0.1.0",
-    "description": "Browser-based Mini SOAR / CTI Sensor. Scans pages for IOCs, blocks phishing forms, quarantines suspicious downloads.",
+    "description": "Local browser security prototype that checks page indicators, form targets, and downloaded file extensions.",
     "permissions": [
         "activeTab",
         "scripting",

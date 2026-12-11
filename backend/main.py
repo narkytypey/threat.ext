@@ -204,7 +204,7 @@ async def check_phishing(req: PhishingRequest):
 
 @app.post("/api/v1/download/quarantine", response_model=DownloadResponse)
 async def quarantine_download(req: DownloadRequest):
-    logger.info(f"Download quarantine: {req.file_name}")
+    logger.info(f"Download extension check: {req.file_name}")
 
     # TODO: Replace with real file analysis (hash check, YARA, subprocess to C tool)
     suspicious_ext = (".exe", ".scr", ".bat", ".ps1", ".vbs", ".dll")
@@ -214,5 +214,9 @@ async def quarantine_download(req: DownloadRequest):
     return DownloadResponse(
         file_name=req.file_name,
         verdict=verdict,
-        description="Suspicious file extension detected" if is_suspicious else "File appears safe",
+        description=(
+            "Flagged file extension; no malware scan was performed."
+            if is_suspicious
+            else "No flagged file extension; no malware scan was performed."
+        ),
     )

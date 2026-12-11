@@ -41,6 +41,19 @@ API docs: `http://127.0.0.1:8000/docs`
 3. Click **Load unpacked** and select the `extension/` folder.
 4. Pin ThreatNode from the toolbar.
 
+## Download warning example
+
+The download check is a filename heuristic. It does not scan or quarantine
+files, and an unflagged extension is not a safety verdict.
+
+| Example filename | Expected notification |
+| --- | --- |
+| `example.txt` | None |
+| `example.ps1` | Suspicious file extension. No malware scan or quarantine was performed. |
+
+These are sample names, not files to run. The offline regression test simulates
+download events without downloading anything: `node --test tests/download-warning.test.cjs`.
+
 ## Project layout
 
 ```

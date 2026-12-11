@@ -86,12 +86,12 @@ chrome.downloads.onChanged.addListener(async (delta) => {
             chrome.notifications.create(`threat-${delta.id}`, {
                 type: "basic",
                 iconUrl: "icons/icon48.png",
-                title: "⚠️ ThreatNode — Malicious Download",
-                message: `File "${baseName}" flagged as malicious and quarantined.`,
+                title: "ThreatNode — Suspicious file extension",
+                message: `File "${baseName}" has a flagged extension. No malware scan or quarantine was performed.`,
             });
         }
     } catch (err) {
-        console.error("[ThreatNode] Download quarantine error:", err.message);
+        console.error("[ThreatNode] Download extension check error:", err.message);
     }
 });
 
