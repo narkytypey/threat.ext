@@ -1,10 +1,13 @@
+# ThreatNode: a browser extension that flags threat indicators
+
 ![ThreatNode: Browser extension for local threat signals](docs/readme-banner.svg)
 
-ThreatNode is a Chrome/Edge extension (Manifest V3) with a small local FastAPI
-backend. It looks for indicators of compromise on the pages you visit, warns
-before a form is submitted to a known phishing URL, and flags risky downloads.
-Everything runs on your own machine; the extension only talks to the backend
-on `127.0.0.1:8000`.
+ThreatNode is a Chrome and Edge extension with a small local FastAPI backend. It marks
+suspicious IP addresses and file hashes on the pages you visit, stops login forms that
+post to a known phishing address, and warns about risky downloads.
+
+Everything runs on your own machine. The extension only talks to the backend on
+`127.0.0.1:8000`.
 
 > **Status: prototype.** The threat-intel lookups use a small built-in mock
 > list, and download checks look at the file extension only. The backend is
