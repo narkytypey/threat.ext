@@ -10,6 +10,12 @@ on `127.0.0.1:8000`.
 > list, and download checks look at the file extension only. The backend is
 > structured so a real feed, hash database or YARA scan can replace them.
 
+| Indicators marked on the page | A form stopped before the password is sent |
+| --- | --- |
+| ![Two addresses and a hash highlighted in red and green](docs/ioc-scan.png) | ![Red banner saying the form submission was blocked](docs/phishing-block.png) |
+
+Both pictures show a local demo page with values from the built-in list.
+
 [Features](#what-it-does) · [Run locally](#run-it) · [Project layout](#project-layout)
 
 ## What it does
@@ -17,10 +23,25 @@ on `127.0.0.1:8000`.
 | Part | Where | What it does |
 | --- | --- | --- |
 | IOC scanner | `extension/content_scripts/ioc_scanner.js` | Finds public IPv4 addresses and MD5 hashes in page text, checks them in one batch request and marks them with a verdict tooltip |
-| Phishing shield | `extension/content_scripts/phishing_shield.js` | Holds a form's submit until its target URL is checked; if the check fails, the form is let through |
-| Download check | `extension/background.js` | Sends each finished download's name and source to the backend for a verdict |
+| Phishing shield | `extension/content_scripts/phishing_shield.js` | Holds forms that have a password field until the target URL is checked. If the backend can't be reached, the form is let through |
+| Download check | `extension/background.js` | Sends the name, path and source of each finished download to the backend and shows a warning. The file itself is not moved or opened |
 | Popup | `extension/popup/` | Shows whether the backend is online |
-| Backend | `backend/main.py` | FastAPI service: `/api/v1/ioc/check`, `/ioc/check/batch`, `/phishing/check`, `/download/quarantine`, `/health`; per-client rate limiting |
+| Backend | `backend/main.py` | FastAPI service: `/api/v1/ioc/check`, `/ioc/check/batch`, `/phishing/check`, `/download/quarantine`, `/health`; at most 120 requests a minute per client |
+
+## How it works
+
+```mermaid
+flowchart LR
+    P[Web page] --> C["Content scripts<br/>find IPs, hashes, login forms"]
+    C --> B["Service worker<br/>background.js"]
+    D[Finished download] --> B
+    B -->|"HTTP on 127.0.0.1:8000"| F["FastAPI backend<br/>verdict"]
+    F --> B
+    B --> C
+    B --> N[Desktop notification]
+```
+
+Two choices worth a look in the code: all indicators on a page go out in one batch request, and the warning banner is built with `textContent` instead of `innerHTML`, because the blocked URL comes from the page being blocked.
 
 ## Run it
 
@@ -40,6 +61,10 @@ API docs: `http://127.0.0.1:8000/docs`
 2. Turn on **Developer mode**.
 3. Click **Load unpacked** and select the `extension/` folder.
 4. Pin ThreatNode from the toolbar.
+
+### 3. Try it
+
+Open any page that contains the text `185.220.101.1` or `45.33.32.156`. Both are in the mock list, so they turn red.
 
 ## Project layout
 
